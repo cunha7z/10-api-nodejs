@@ -28,8 +28,13 @@ const port = 3001
 
 api.post('/clientes', async (req, res) => {
     try {
+        //VIRÃO DO BRUNO
         const {nome, email, telefone} = req.body
+
+        // SALVANDO NA TELA DO BANCO DE DADOS
         const novoCliente = await Cliente.create({ nome, email, telefone })
+
+        //RESPOSTA DA API
         res.status(201).json({
             mensagem: 'Cliente cadastrado com sucesso!',
             cliente: novoCliente
